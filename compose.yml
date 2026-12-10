@@ -78,11 +78,6 @@ services:
           level: info
         container:
           network: gitea-internal
-        runner:
-          labels:
-            - "ubuntu-latest:docker://docker.gitea.com/runner-images:ubuntu-24.04"
-            - "ubuntu-24.04:docker://docker.gitea.com/runner-images:ubuntu-24.04"
-            - "ubuntu-22.04:docker://docker.gitea.com/runner-images:ubuntu-22.04"
         CONF
         exec run.sh
     environment:
