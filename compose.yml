@@ -43,14 +43,14 @@ services:
       observability.metrics.path: "/metrics"
 
   db:
-    image: postgres:17
+    image: postgres:19
     restart: always
     environment:
       - POSTGRES_USER=gitea
       - POSTGRES_PASSWORD=${DB_PASSWORD}
       - POSTGRES_DB=gitea
     volumes:
-      - gitea_db:/var/lib/postgresql/data
+      - gitea_postgres:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U gitea -d gitea"]
       interval: 10s
@@ -93,7 +93,7 @@ services:
 
 volumes:
   gitea_server:
-  gitea_db:
+  gitea_postgres:
   runner_data:
 
 networks:
