@@ -60,7 +60,7 @@ services:
       - gitea-internal
 
   runner:
-    image: gitea/act_runner:0.3.0
+    image: gitea/runner:6.2.0
     restart: always
     depends_on:
       - gitea
